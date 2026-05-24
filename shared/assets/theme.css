@@ -1,0 +1,479 @@
+/* Enable Your Vibe - Custom reveal.js Theme */
+
+:root {
+    --ev-bg: #1a1a2e;
+    --ev-bg-alt: #16213e;
+    --ev-accent: #e94560;
+    --ev-accent-light: #ff6b81;
+    --ev-blue: #0f3460;
+    --ev-text: #eee;
+    --ev-text-muted: #888;
+    --ev-code-bg: #0d1117;
+
+    /* Font sizes — adjust these to control each element */
+    --ev-font-base: 26px;        /* base body text */
+    --ev-font-h1: 1.8em;         /* section title */
+    --ev-font-h2: 1.3em;         /* slide title */
+    --ev-font-h3: 1.0em;         /* sub-heading */
+    --ev-font-body: 0.9em;       /* paragraph text */
+    --ev-font-li: 0.85em;        /* list items */
+    --ev-font-code-block: 0.55em;/* code blocks (pre) */
+    --ev-font-code-inline: 0.8em;/* inline code */
+    --ev-font-table: 0.8em;      /* table text */
+    --ev-font-blockquote: 0.9em; /* blockquotes */
+    --ev-font-title-h1: 2.2em;   /* title slide h1 */
+    --ev-font-title-p: 1.0em;    /* title slide subtitle */
+}
+
+/* Override reveal.js defaults */
+.reveal {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    font-size: var(--ev-font-base);
+    color: var(--ev-text);
+}
+
+.reveal .slides {
+    text-align: left;
+}
+
+.reveal .slides section {
+    padding: 1.5rem;
+    overflow-y: auto;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Background */
+.reveal {
+    background-color: var(--ev-bg);
+}
+
+/* Headings */
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    color: var(--ev-text);
+    text-transform: none;
+    letter-spacing: -0.02em;
+}
+
+.reveal h1 {
+    font-size: var(--ev-font-h1);
+    color: var(--ev-accent);
+}
+
+.reveal h2 {
+    font-size: var(--ev-font-h2);
+    border-bottom: 2px solid var(--ev-accent);
+    padding-bottom: 0.3em;
+    margin-bottom: 0.8em;
+}
+
+.reveal h3 {
+    font-size: var(--ev-font-h3);
+    color: var(--ev-accent-light);
+}
+
+/* Text */
+.reveal p {
+    font-size: var(--ev-font-body);
+    line-height: 1.6;
+}
+
+.reveal ul,
+.reveal ol {
+    margin-left: 1em;
+}
+
+.reveal li {
+    font-size: var(--ev-font-li);
+    margin-bottom: 0.3em;
+    line-height: 1.4;
+}
+
+/* Links */
+.reveal a {
+    color: var(--ev-accent-light);
+    text-decoration: underline;
+}
+
+.reveal a:hover {
+    color: var(--ev-accent);
+}
+
+/* Code blocks */
+.reveal pre {
+    position: relative;
+    background: var(--ev-code-bg);
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-size: var(--ev-font-code-block);
+    width: 100%;
+}
+
+/* Copy-to-clipboard button */
+.copy-code-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--ev-text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 0.2em 0.6em;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    z-index: 10;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.copy-code-btn:hover {
+    background: var(--ev-accent);
+    color: #fff;
+    border-color: var(--ev-accent);
+}
+
+.copy-code-btn.copied {
+    background: #2ea043;
+    color: #fff;
+    border-color: #2ea043;
+}
+
+.reveal pre code {
+    padding: 1.2em;
+    line-height: 1.5;
+    max-height: 500px;
+}
+
+/* Inline code */
+.reveal code:not(pre code) {
+    background: var(--ev-code-bg);
+    color: var(--ev-accent-light);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: var(--ev-font-code-inline);
+}
+
+/* Speaker notes trigger */
+.reveal .controls {
+    color: var(--ev-accent);
+}
+
+/* Slide number */
+.reveal .slide-number {
+    color: var(--ev-text-muted);
+    font-size: 0.7em;
+    background: transparent;
+}
+
+/* Blockquote */
+.reveal blockquote {
+    font-size: var(--ev-font-blockquote);
+    border-left: 4px solid var(--ev-accent);
+    background: var(--ev-bg-alt);
+    padding: 1em 1.5em;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    width: 90%;
+}
+
+/* Tables */
+.reveal table {
+    font-size: var(--ev-font-table);
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.reveal table th {
+    background: var(--ev-blue);
+    color: var(--ev-text);
+    padding: 0.6em 1em;
+    text-align: left;
+}
+
+.reveal table td {
+    padding: 0.5em 1em;
+    border-bottom: 1px solid #333;
+}
+
+.reveal table tr:hover td {
+    background: var(--ev-bg-alt);
+}
+
+/* Emphasis box */
+.reveal .emphasis-box {
+    background: var(--ev-bg-alt);
+    border: 1px solid var(--ev-accent);
+    border-radius: 8px;
+    padding: 1em 1.5em;
+    margin: 1em 0;
+}
+
+/* Two column layout */
+.reveal .columns {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.reveal .columns > * {
+    flex: 1;
+}
+
+/* Architecture diagram box */
+.reveal .diagram {
+    font-family: "Courier New", monospace;
+    text-align: center;
+    font-size: 0.75em;
+    line-height: 1.4;
+    background: var(--ev-code-bg);
+    padding: 1.5em;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+/* Fragment highlight */
+.reveal .fragment.highlight-red.visible {
+    color: var(--ev-accent);
+}
+
+/* Progress bar */
+.reveal .progress {
+    color: var(--ev-accent);
+    height: 4px;
+}
+
+/* Title slide special styling */
+.reveal .slides > section:first-child {
+    text-align: center;
+}
+
+.reveal .slides > section:first-child h1 {
+    font-size: var(--ev-font-title-h1);
+    margin-bottom: 0.5em;
+}
+
+.reveal .slides > section:first-child p {
+    color: var(--ev-text-muted);
+    font-size: var(--ev-font-title-p);
+}
+
+/* ===== Sidebar Navigation ===== */
+
+.sidebar-toggle {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1100;
+    background: var(--ev-accent);
+    border: none;
+    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.sidebar-toggle:hover {
+    background: var(--ev-accent-light);
+    transform: scale(1.05);
+}
+
+.sidebar-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.sidebar-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.sidebar-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.sidebar-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 320px;
+    height: 100vh;
+    background: #16213e;
+    z-index: 1050;
+    overflow-y: auto;
+    transition: left 0.3s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #2a2a4a;
+}
+
+.sidebar-header h2 {
+    font-size: 1.1rem;
+    color: var(--ev-accent);
+    margin: 0;
+    border: none;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+}
+
+.sidebar-header p {
+    font-size: 0.8rem;
+    color: var(--ev-text-muted);
+    margin: 0.3rem 0 0;
+}
+
+.sidebar-sections {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+}
+
+.sidebar-sections li a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    color: var(--ev-text);
+    transition: background 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-sections li a:hover {
+    background: rgba(233, 69, 96, 0.1);
+}
+
+.sidebar-sections li.current a {
+    background: rgba(233, 69, 96, 0.15);
+    border-left-color: var(--ev-accent);
+}
+
+.sidebar-sections .section-num {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ev-accent);
+    min-width: 2rem;
+    text-align: center;
+}
+
+.sidebar-sections .section-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-sections .section-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-sections .section-subtitle {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ev-text-muted);
+}
+
+.sidebar-sections .sidebar-part-divider {
+    padding: 0.6rem 1rem 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ev-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+    margin-top: 0.5rem;
+}
+
+.sidebar-sections .sidebar-part-divider:first-child {
+    margin-top: 0;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 280px;
+        left: -280px;
+    }
+}
+
+/* Section navigation buttons */
+.reveal .nav-btn-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5em;
+}
+
+.reveal .nav-btn {
+    display: inline-block;
+    padding: 0.5em 1.4em;
+    border: 2px solid var(--ev-accent);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.7em;
+    font-weight: 600;
+    transition: box-shadow 0.2s;
+}
+
+.reveal .nav-btn-primary {
+    background: var(--ev-accent);
+    color: #fff;
+}
+
+.reveal .nav-btn-primary:hover {
+    box-shadow: 0 4px 16px rgba(233, 69, 96, 0.3);
+    color: #fff;
+}
+
+.reveal .nav-btn-secondary {
+    background: transparent;
+    color: var(--ev-accent-light);
+}
+
+.reveal .nav-btn-secondary:hover {
+    background: rgba(233, 69, 96, 0.1);
+    color: var(--ev-accent-light);
+}

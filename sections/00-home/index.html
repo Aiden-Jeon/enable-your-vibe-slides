@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>00 - Welcome - Enable Your Vibe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+    <link rel="stylesheet" href="../../shared/assets/theme.css">
+    <style>
+        /* Section-specific styles */
+        .reveal .goal-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6em;
+            margin: 0.5em 0;
+            font-size: 0.85em;
+        }
+        .reveal .goal-item .goal-icon {
+            font-size: 1.2em;
+            min-width: 1.5em;
+            text-align: center;
+        }
+        .reveal .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5em;
+            flex-wrap: wrap;
+            margin: 1em 0;
+        }
+        .reveal .flow-step {
+            background: var(--ev-bg-alt);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 0.6em 1em;
+            text-align: center;
+            font-size: 0.75em;
+        }
+        .reveal .flow-step strong {
+            display: block;
+            color: var(--ev-accent-light);
+            font-size: 1.1em;
+        }
+        .reveal .flow-arrow {
+            color: var(--ev-accent);
+            font-size: 1.2em;
+        }
+        .reveal .tool-table td:first-child {
+            font-weight: bold;
+            color: var(--ev-accent-light);
+            white-space: nowrap;
+        }
+        .reveal .format-card {
+            background: var(--ev-bg-alt);
+            border-radius: 10px;
+            padding: 0.8em 1em;
+            margin: 0.4em 0;
+            border: 1px solid #333;
+        }
+        .reveal .format-card h4 {
+            color: var(--ev-accent-light);
+            margin: 0 0 0.2em 0;
+            font-size: 0.95em;
+        }
+        .reveal .format-card p {
+            margin: 0;
+            font-size: 0.8em;
+            color: var(--ev-text-muted);
+        }
+        .reveal .roadmap-card {
+            background: var(--ev-bg-alt);
+            border-left: 3px solid var(--ev-accent);
+            border-radius: 0 8px 8px 0;
+            padding: 0.5em 0.8em;
+            margin: 0.35em 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6em;
+            font-size: 0.75em;
+        }
+        .reveal .roadmap-card .rm-num {
+            font-weight: 700;
+            color: var(--ev-accent);
+            min-width: 1.8em;
+            font-size: 1.1em;
+        }
+        .reveal .roadmap-card .rm-title {
+            flex: 1;
+        }
+        .reveal .roadmap-card .rm-meta {
+            color: var(--ev-text-muted);
+            white-space: nowrap;
+            font-size: 0.9em;
+        }
+        .reveal .subtitle {
+            color: var(--ev-accent-light);
+            font-size: 1.2em;
+            margin-top: 0.2em;
+        }
+        .reveal .section-number {
+            font-size: 0.5em;
+            color: var(--ev-text-muted);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <button id="sidebar-toggle" class="sidebar-toggle"><span></span><span></span><span></span></button>
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Enable Your Vibe</h2>
+            <p>Vibe Coding 핸즈온 세션</p>
+        </div>
+        <ul class="sidebar-sections"></ul>
+    </nav>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section>
+                <p class="section-number">Section 00</p>
+                <h1>Enable Your Vibe</h1>
+                <p class="subtitle">Vibe Coding 핸즈온 세션</p>
+                <br>
+                <p style="font-size: 0.7em; color: var(--ev-text-muted);">
+                    AI-Powered Development Hands-on &mdash; 반나절, 3&ndash;4시간
+                </p>
+                <p style="font-size: 0.6em; color: var(--ev-text-muted);">
+                    10분 | 세션 소개
+                </p>
+                <aside class="notes">
+                    네, 이제 Enable Your Vibe 세션을 시작해보도록 하겠습니다.
+                </aside>
+            </section>
+
+            <!-- Slide 2: 오늘의 목표 -->
+            <section>
+                <h2>오늘의 목표</h2>
+                <div class="goal-item">
+                    <span class="goal-icon">1.</span>
+                    <span><strong>AI 기초</strong> 이해 &mdash; AI Fluency, Vibe Coding 개념과 Claude AI의 핵심 특징 파악</span>
+                </div>
+                <div class="goal-item">
+                    <span class="goal-icon">2.</span>
+                    <span><strong>핵심 도구</strong> 습득 &mdash; Claude Code, MCP, Skills 등 개발 도구 직접 사용</span>
+                </div>
+                <div class="goal-item">
+                    <span class="goal-icon">3.</span>
+                    <span><strong>AI Dev Kit</strong> 개발 워크플로우 &mdash; Genie MCP 서버부터 에이전트까지 전체 파이프라인 구축</span>
+                </div>
+                <aside class="notes">
+                    오늘 세션의 세 가지 목표입니다.
+                    첫 번째로, 단순히 Vibe Coding만 설명하는 것이 아니라 Anthropic에서 AI Fluency라고 하는 개념을 소개했습니다. AI Fluency는 우리가 어떻게 AI 툴들과 협업할 건지에 대한 개관적인 내용이라고 봐주시면 됩니다.
+                    두 번째로, 여러 가지 도구들이 있는데 Claude Code가 제일 강력하고 사용할 수 있는 도구들이 많이 나오고 있기 때문에 오늘 세션에서는 Claude Code 사용법을 설명드리겠습니다. MCP나 Skills 같은 것들을 사용해야 좀 더 잘 쓸 수 있기 때문에 이런 것들을 하나씩 구현해서 어떻게 동작하는지 이해할 겁니다.
+                    마지막으로, 회사에서 이러한 도구들을 다 모은 게 AI Dev Kit이라고 하는 것이 있습니다. 이에 대한 내용을 간단하게 설명드리겠습니다.
+                </aside>
+            </section>
+
+            <!-- Slide 3: 무엇을 만드나요? -->
+            <section>
+                <h2>무엇을 만드나요?</h2>
+                <p style="font-size: 0.85em; margin-bottom: 0.8em;">
+                    <strong>Genie Space를 만드는 도구</strong>를 생성하고, Claude Code로 구현하는 과정을 경험합니다
+                </p>
+                <div class="flow-diagram">
+                    <div class="flow-step">
+                        <strong>도구 만들기</strong>
+                        Genie Space 생성<br>MCP 서버 구현
+                    </div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step">
+                        <strong>Claude Code 연결</strong>
+                        도구를 AI에게 제공<br>자연어로 Space 생성
+                    </div>
+                    <span class="flow-arrow">&rarr;</span>
+                    <div class="flow-step">
+                        <strong>Genie Space 질의</strong>
+                        생성된 Space에<br>질의하여 데이터 조회
+                    </div>
+                </div>
+                <div class="emphasis-box" style="margin-top: 1em;">
+                    <p style="font-size: 0.8em; margin: 0;">
+                        이 모든 것을 <strong style="color: var(--ev-accent);">Vibe Coding</strong>으로 &mdash;
+                        코드를 직접 작성하지 않고, AI에게 의도를 전달하여 구현합니다
+                    </p>
+                </div>
+                <aside class="notes">
+                    저희가 만들 것은 Genie Space를 만들 수 있는 MCP 서버입니다. 이것을 직접 구현하는 것이 아니라 전부 다 Claude Code한테 시켜서 만들도록 해보겠습니다.
+                </aside>
+            </section>
+
+            <!-- Slide 4: 환경 설정 -->
+            <section>
+                <h2>환경 설정</h2>
+                <p style="font-size: 0.85em; margin-bottom: 0.8em;">
+                    아래 3단계로 실습 환경을 준비합니다
+                </p>
+                <pre><code class="language-bash" data-trim># 1. 프로젝트 클론
+git clone https://github.com/Aiden-Jeon/enable-your-vibe-exercise
+cd enable-your-vibe-exercise</code></pre>
+                <pre><code class="language-bash" data-trim># 2. 패키지 설치 (모든 실습 의존성 한 번에)
+uv sync</code></pre>
+                <pre><code class="language-bash" data-trim># 3. 설치 확인
+uv run python -c "import fastmcp; print('Ready!')"</code></pre>
+                <aside class="notes">
+                    실제로 만들기 위해 우선 환경 설정을 해야 됩니다. 코드를 남겨놨으니 참석하신 분들은 프로젝트 클론하시고 패키지 설치해 주시면 됩니다.
+                    여기서 uv sync라는 명령어를 사용하는데, uv가 무엇인지는 다음 슬라이드에서 설명드리겠습니다.
+                    설치 확인이 됐는지 한 번 확인해 보겠습니다.
+                </aside>
+            </section>
+
+            <!-- Slide 5: uv란? -->
+            <section>
+                <h2>uv란?</h2>
+                <p style="font-size: 0.85em; margin-bottom: 0.6em;">
+                    <strong style="color: var(--ev-accent);">Rust</strong>로 작성된 초고속 Python 패키지 매니저
+                </p>
+                <p style="font-size: 0.75em; color: var(--ev-text-muted); margin-bottom: 0.8em;">
+                    pip 대비 <strong style="color: var(--ev-accent-light);">10-100배</strong> 빠른 설치 속도 &mdash;
+                    가상환경 + 패키지 관리 + 스크립트 실행을 하나로 통합
+                </p>
+                <table class="tool-table" style="font-size: 0.7em; width: 90%; margin: 0 auto;">
+                    <thead>
+                        <tr>
+                            <th style="color: var(--ev-text-muted);">pip</th>
+                            <th style="color: var(--ev-accent-light);">uv</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>pip install -r requirements.txt</code></td>
+                            <td><code>uv sync</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>pip install &lt;pkg&gt;</code></td>
+                            <td><code>uv add &lt;pkg&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>python script.py</code></td>
+                            <td><code>uv run python script.py</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <aside class="notes">
+                    앞에서 uv sync를 사용했는데, uv가 무엇인지 간단히 설명드리겠습니다.
+                    uv는 Rust로 작성된 초고속 Python 패키지 매니저입니다. pip 대비 10배에서 100배까지 빠른 설치 속도를 보여줍니다.
+                    기존에 pip install -r requirements.txt 하던 것을 uv sync 한 줄로 대체할 수 있고, pip install 대신 uv add, python script.py 대신 uv run python script.py를 사용합니다.
+                    가상환경 생성, 패키지 관리, 스크립트 실행을 하나의 도구로 통합해서 관리할 수 있다는 것이 큰 장점입니다.
+                </aside>
+            </section>
+
+            <!-- Slide 6: uvx — 설치 없이 실행 -->
+            <section>
+                <h2>uvx &mdash; 설치 없이 실행</h2>
+                <p style="font-size: 0.85em; margin-bottom: 0.6em;">
+                    Python 도구를 <strong style="color: var(--ev-accent);">설치 없이 바로 실행</strong>
+                    &mdash; Node.js의 <code>npx</code>와 유사
+                </p>
+                <pre><code class="language-bash" data-trim># MCP 서버를 uvx로 바로 실행
+uvx fastmcp run server.py</code></pre>
+                <div style="margin-top: 1em;">
+                    <p style="font-size: 0.8em; margin-bottom: 0.4em;">MCP 설정에서의 활용 패턴:</p>
+                    <pre><code class="language-json" data-trim>{
+  "mcpServers": {
+    "my-server": {
+      "command": "uvx",
+      "args": ["fastmcp", "run", "server.py"]
+    }
+  }
+}</code></pre>
+                </div>
+                <aside class="notes">
+                    특히 중요한 것이 uvx입니다. uvx는 Python 도구를 설치 없이 바로 실행할 수 있게 해줍니다. Node.js의 npx와 유사한 개념입니다.
+                    MCP 서버를 여러 프로젝트에서 사용할 때 uvx로 경로를 설정하면 바로 실행되는 장점이 있습니다.
+                    실제로 MCP 설정 파일에서 command를 uvx로 지정하는 패턴을 많이 사용합니다. uvx를 통해서 로컬 MCP 서버들을 관리하는 경우가 많이 있습니다.
+                    이후 섹션 03에서 MCP를 배우고, 섹션 04에서 Genie MCP를 만들 때 이 패턴을 직접 사용하게 됩니다.
+                </aside>
+            </section>
+
+            <!-- Slide 7: 로드맵 Part 1 -->
+            <section>
+                <h2>로드맵: Part 1 &mdash; AI Literacy</h2>
+                <p style="font-size: 0.8em; color: var(--ev-text-muted); margin-bottom: 0.6em;">AI 역량 강화</p>
+                <div class="roadmap-card">
+                    <span class="rm-num">01</span>
+                    <span class="rm-title"><strong>AI Foundation</strong> &mdash; AI Fluency, 4D Framework, Vibe Coding 개념</span>
+                    <span class="rm-meta">15분 &middot; 강의</span>
+                </div>
+                <div class="roadmap-card">
+                    <span class="rm-num">02</span>
+                    <span class="rm-title"><strong>Claude Code Features</strong> &mdash; CLI 설치, 기본 사용법, 핵심 기능</span>
+                    <span class="rm-meta">20분 &middot; 강의+데모</span>
+                </div>
+                <div class="roadmap-card">
+                    <span class="rm-num">03</span>
+                    <span class="rm-title"><strong>MCP Architecture</strong> &mdash; MCP 프로토콜, FastMCP로 첫 서버 만들기</span>
+                    <span class="rm-meta">25분 &middot; 강의+실습</span>
+                </div>
+                <aside class="notes">
+                    Part 1은 AI Literacy입니다. AI 역량을 강화하는 것이 목적입니다.
+                    AI Foundation에서 4D Framework과 Vibe Coding 개념을 이해하고,
+                    Claude Code 사용법을 익히고, MCP 아키텍처를 배웁니다.
+                    이 파트를 통해 AI와 효과적으로 협업하는 기반을 다집니다.
+                </aside>
+            </section>
+
+            <!-- Slide 8: 로드맵 Part 2 -->
+            <section>
+                <h2>로드맵: Part 2 &mdash; Vibe with Databricks</h2>
+                <p style="font-size: 0.8em; color: var(--ev-text-muted); margin-bottom: 0.6em;">Databricks 연동 도구 직접 만들기</p>
+                <div class="roadmap-card">
+                    <span class="rm-num">04</span>
+                    <span class="rm-title"><strong>MCP</strong> &mdash; Databricks Genie API, MCP 서버 래핑</span>
+                    <span class="rm-meta">30분 &middot; 실습</span>
+                </div>
+                <div class="roadmap-card">
+                    <span class="rm-num">05</span>
+                    <span class="rm-title"><strong>Skills</strong> &mdash; 개념에서 실전까지, Custom Skill 만들기</span>
+                    <span class="rm-meta">30분 &middot; 강의+실습</span>
+                </div>
+                <div class="roadmap-card">
+                    <span class="rm-num">06</span>
+                    <span class="rm-title"><strong>Agents</strong> &mdash; 나만의 에이전트 만들기</span>
+                    <span class="rm-meta">25분 &middot; 강의+실습</span>
+                </div>
+                <div class="roadmap-card">
+                    <span class="rm-num">07</span>
+                    <span class="rm-title"><strong>Hooks</strong> &mdash; 이벤트 기반 자동화</span>
+                    <span class="rm-meta">25분 &middot; 강의+실습</span>
+                </div>
+                <div class="roadmap-card">
+                    <span class="rm-num">08</span>
+                    <span class="rm-title"><strong>AI Dev Kit</strong> &mdash; 5대 구성 요소, MCP 서버, Skills, ChatAgent, 배포</span>
+                    <span class="rm-meta">30분 &middot; 강의+데모</span>
+                </div>
+                <div class="roadmap-card">
+                    <span class="rm-num">09</span>
+                    <span class="rm-title"><strong>Google Slides</strong> &mdash; Vibe Coding으로 슬라이드 자동화</span>
+                    <span class="rm-meta">강의+데모</span>
+                </div>
+                <aside class="notes">
+                    Part 2는 Vibe with Databricks입니다. Databricks 연동 도구를 직접 만들어보는 것이 목적입니다.
+                    Genie MCP를 만들고, Skills, Agents, Hooks로 Claude Code 확장 체계를 완성합니다.
+                    AI Dev Kit은 이 모든 것을 프로덕션 수준으로 통합한 프레임워크이고,
+                    Google Slides는 Vibe Coding의 응용 범위를 보여주는 사례입니다.
+                    이 파트를 마치면 고객 앞에서 Vibe Coding과 AI Dev Kit를 자신 있게 설명할 수 있게 됩니다.
+                </aside>
+            </section>
+
+            <!-- Slide 9: 학습 경로 -->
+            <section>
+                <h2>학습 경로</h2>
+                <div class="diagram">
+<pre style="margin: 0; background: transparent; border: none; box-shadow: none; font-size: 0.75em;">
+ Part 1: AI Literacy               Part 2: Vibe with Databricks
+ ───────────────                  ─────────────────────────
+
+ ┌──────────┐   ┌──────────┐     ┌──────────┐   ┌──────────┐
+ │ 01. AI   │──▶│ 02.Claude│     │ 04. MCP  │──▶│ 05.Skills│
+ │Foundation│   │   Code   │     │          │   │          │
+ └──────────┘   └────┬─────┘     └──────────┘   └──┬───┬───┘
+                     │                ▲              │   │
+                     ▼                │              │   ▼
+                ┌──────────┐─────────┘              │ ┌──────────┐
+                │ 03. MCP  │                        │ │09.Google │
+                │   Arch   │───────┐                │ │  Slides  │
+                └──────────┘       │                │ └──────────┘
+                                   │                ▼
+                                   │           ┌──────────┐
+                                   │           │ 06.Agents│
+                                   │           └────┬─────┘
+                                   │                │
+                                   │                ▼
+                                   │           ┌──────────┐
+                                   │           │ 07.Hooks │
+                                   │           └────┬─────┘
+                                   │                │
+                                   ▼                ▼
+                              ┌─────────────────────────┐
+                              │    08. AI Dev Kit       │
+                              │  (프로덕션 통합 도구)    │
+                              └─────────────────────────┘
+</pre>
+                </div>
+                <p style="font-size: 0.75em; color: var(--ev-text-muted); margin-top: 0.5em; text-align: center;">
+                    각 섹션은 이전 섹션의 지식을 기반으로 하지만, 독립적으로도 참고 가능합니다
+                </p>
+                <aside class="notes">
+                    섹션 간 관계를 시각적으로 보여드립니다.
+                    Part 1 AI Literacy에서는 AI Foundation, Claude Code, MCP 순서로 AI 역량을 강화합니다.
+                    Part 2 Vibe with Databricks에서는 이 지식을 바탕으로 Databricks 연동 도구를 직접 만듭니다.
+                    Genie MCP 서버를 만들고, Skills, Agents, Hooks로 Claude Code 확장 체계를 완성합니다.
+                    Section 09 Google Slides는 Vibe Coding의 응용 범위를 보여주는 사례입니다.
+                    마지막으로 AI Dev Kit에서 이 모든 것이 프로덕션 수준으로 통합되는 것을 확인합니다.
+                </aside>
+            </section>
+
+            <!-- Slide 10: 시작합시다! -->
+            <section>
+                <h2 style="text-align: center; border: none;">시작합시다!</h2>
+                <br>
+                <p style="font-size: 0.95em; text-align: center;">
+                    오늘 핸즈온이 끝나면 여러분은
+                </p>
+                <div class="emphasis-box" style="text-align: center; margin: 1em auto; max-width: 80%;">
+                    <p style="font-size: 1em; margin: 0;">
+                        <strong style="color: var(--ev-accent);">Genie Space를 만드는 도구를 생성</strong>하고<br>
+                        Claude Code와 함께 AI 에이전트를 구축하게 됩니다
+                    </p>
+                </div>
+                <br>
+                <div class="nav-btn-group">
+                    <a href="../../index.html" class="nav-btn nav-btn-secondary">&larr; 홈으로 돌아가기</a>
+                    <a href="../01-ai-foundation/index.html" class="nav-btn nav-btn-primary">다음 섹션 이동 &rarr;</a>
+                </div>
+                <aside class="notes">
+                    자, 그럼 시작하겠습니다!
+                    오늘 세션이 끝나면 여러분은 Genie Space를 만드는 도구를 직접 생성하고,
+                    Claude Code와 함께 AI 에이전트를 구축하는 경험을 하게 됩니다.
+                    코드를 직접 작성하는 것이 아니라, AI에게 의도를 전달하여 만드는 경험입니다.
+                    바로 다음 섹션인 AI Foundation으로 넘어가겠습니다.
+                    AI Fluency와 4D Framework부터 시작합니다.
+                </aside>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            plugins: [ RevealNotes, RevealHighlight ]
+        });
+    </script>
+    <script src="../../shared/scripts/sidebar.js"></script>
+    <script src="../../shared/scripts/copy-code.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+number: "04"
+title: "MCP: Genie MCP 서버 만들기"
+part: 2
+duration_minutes: 30
+type: "hands-on"
+objectives:
+  - "Genie Space 생성 API와 serialized_space 형식 이해"
+  - "FastMCP로 Space 생성 + 질의 MCP 서버 구현"
+  - "Claude Code에서 Genie MCP를 연결하여 Space 생성 및 데이터 질의"
+slides: "index.html"
+prerequisites:
+  - "03-mcp-architecture"

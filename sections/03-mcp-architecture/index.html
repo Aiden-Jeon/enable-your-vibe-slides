@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>03 - MCP: Managed vs Custom MCP - Enable Your Vibe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+    <link rel="stylesheet" href="../../shared/assets/theme.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <button id="sidebar-toggle" class="sidebar-toggle"><span></span><span></span><span></span></button>
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Enable Your Vibe</h2>
+            <p>Vibe Coding 핸즈온 세션</p>
+        </div>
+        <ul class="sidebar-sections"></ul>
+    </nav>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="reveal"><div class="slides">
+
+        <!-- ============================================ -->
+        <!-- Part 1: MCP 도입부 (3장)                     -->
+        <!-- ============================================ -->
+
+        <!-- Slide 1: Title -->
+        <section>
+            <h1>MCP</h1>
+            <p>AI와 도구를 연결하는 표준</p>
+            <p style="margin-top: 2em; font-size: 0.7em; color: var(--ev-text-muted);">
+                Section 03 &middot; Lecture + Hands-on &middot; 30분
+            </p>
+            <aside class="notes">
+                세 번째 섹션에서는 MCP(Model Context Protocol)를 다룹니다.
+                MCP의 개념부터 Managed MCP와 Custom MCP의 차이,
+                Databricks가 제공하는 MCP 생태계의 가치,
+                그리고 Custom MCP 서버를 만들고 Databricks Apps로 배포하는 것까지 진행합니다.
+                총 30분, 강의 20분 + 실습 10분 구성입니다.
+            </aside>
+        </section>
+
+        <!-- Slide 2: 학습 목표 -->
+        <section>
+            <h2>학습 목표</h2>
+            <ol>
+                <li>MCP의 <strong>개념과 필요성</strong> 이해</li>
+                <li><strong>Managed MCP</strong> vs <strong>Custom MCP</strong> 차이 이해</li>
+                <li>Databricks <strong>MCP 생태계</strong>의 가치 이해</li>
+                <li>Custom MCP 서버를 <strong>직접 만들고 테스트</strong>하기</li>
+            </ol>
+            <aside class="notes">
+                이번 섹션의 학습 목표는 네 가지입니다.
+                첫째, MCP가 무엇이고 왜 필요한지를 이해합니다.
+                둘째, Managed MCP와 Custom MCP의 차이를 알아봅니다.
+                셋째, Databricks가 제공하는 MCP 생태계의 가치를 이해합니다.
+                넷째, 실제로 Custom MCP 서버를 직접 만들고 테스트해봅니다.
+            </aside>
+        </section>
+
+        <!-- Slide 3: MCP란? -->
+        <section>
+            <h2>MCP란?</h2>
+            <div class="emphasis-box">
+                <h3>Model Context Protocol</h3>
+                <p>AI 모델이 외부 도구 및 데이터 소스와 소통하는 <strong>표준 프로토콜</strong></p>
+            </div>
+            <ul style="margin-top: 1em;">
+                <li>Anthropic이 2024년 11월 공개한 <strong>오픈 프로토콜</strong></li>
+                <li>AI 모델과 외부 세계 사이의 <strong>"USB-C"</strong> 같은 존재</li>
+                <li>어떤 AI 모델이든, 어떤 도구든 <strong>하나의 규격</strong>으로 연결</li>
+            </ul>
+            <aside class="notes">
+                MCP는 Model Context Protocol의 약자입니다.
+                Anthropic이 2024년 11월에 공개한 오픈 프로토콜로,
+                AI 모델이 외부 도구나 데이터 소스와 표준화된 방식으로 소통할 수 있게 해줍니다.
+                쉽게 비유하면, 예전에 핸드폰마다 다른 충전 케이블을 쓰다가
+                USB-C 하나로 통일된 것처럼, AI와 도구 연결을 하나의 규격으로 통일하는 것입니다.
+            </aside>
+        </section>
+
+        <!-- Slide 4: MCP 핵심 구조 (N×M + 아키텍처 압축) -->
+        <section>
+            <h2>MCP 핵심 구조</h2>
+            <div class="columns">
+                <div>
+                    <h3>N x M 문제 해결</h3>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.8em; padding: 1em; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 1em;">
+                            <div style="display: flex; flex-direction: column; gap: 0.3em; text-align: right; font-size: 0.85em;">
+                                <span>Claude</span>
+                                <span>GPT</span>
+                                <span>Gemini</span>
+                            </div>
+                            <div style="font-size: 1.5em; color: var(--ev-text-muted);">→</div>
+                            <div style="border: 2px solid var(--ev-accent); padding: 0.5em 1em; border-radius: 8px; background: rgba(233, 69, 96, 0.1);">
+                                <strong>MCP</strong>
+                            </div>
+                            <div style="font-size: 1.5em; color: var(--ev-text-muted);">→</div>
+                            <div style="display: flex; flex-direction: column; gap: 0.3em; font-size: 0.85em;">
+                                <span>Slack</span>
+                                <span>GitHub</span>
+                                <span>DB</span>
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <span style="color: #4ade80; font-weight: bold;">N + M 통합으로 해결</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Host / Client / Server</h3>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5em; padding: 1em; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                        <div style="border: 2px solid var(--ev-accent); padding: 0.5em 1em; border-radius: 8px; background: rgba(233, 69, 96, 0.05); text-align: center; width: 80%;">
+                            <div style="font-weight: bold; color: var(--ev-accent); font-size: 0.85em;">Host (Claude Code)</div>
+                            <div style="display: flex; justify-content: center; gap: 0.5em; margin-top: 0.3em;">
+                                <span style="border: 1px solid var(--ev-text-muted); padding: 0.3em 0.6em; border-radius: 6px; font-size: 0.7em;">Client A</span>
+                                <span style="border: 1px solid var(--ev-text-muted); padding: 0.3em 0.6em; border-radius: 6px; font-size: 0.7em;">Client B</span>
+                            </div>
+                        </div>
+                        <div style="font-size: 1.2em; color: var(--ev-text-muted);">↕ JSON-RPC 2.0</div>
+                        <div style="display: flex; gap: 0.5em;">
+                            <span style="border: 2px solid #4ade80; padding: 0.3em 0.6em; border-radius: 6px; font-size: 0.7em; background: rgba(74, 222, 128, 0.1);">Server A</span>
+                            <span style="border: 2px solid #4ade80; padding: 0.3em 0.6em; border-radius: 6px; font-size: 0.7em; background: rgba(74, 222, 128, 0.1);">Server B</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="notes">
+                MCP의 핵심 구조를 두 가지 관점에서 봅시다.
+                왼쪽은 N x M 문제 해결입니다. MCP가 없으면 모델마다 각 도구에 맞는 통합을 별도로 만들어야 하지만,
+                MCP를 사용하면 N + M개의 통합만으로 모든 조합이 가능합니다.
+                오른쪽은 아키텍처입니다. Host(Claude Code) 안에 여러 Client가 있고,
+                각 Client는 하나의 Server와 1:1로 연결되어 JSON-RPC 2.0으로 통신합니다.
+            </aside>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Part 2: Managed MCP vs Custom MCP (6장)      -->
+        <!-- ============================================ -->
+
+        <!-- Slide 5: MCP 서버의 두 가지 접근 -->
+        <section>
+            <h2>MCP 서버의 두 가지 접근</h2>
+            <div class="columns" style="margin-top: 1em;">
+                <div style="border: 2px solid #4ade80; border-radius: 12px; padding: 1.2em; background: rgba(74, 222, 128, 0.05);">
+                    <h3 style="color: #4ade80;">Managed MCP</h3>
+                    <p style="font-size: 0.85em;">이미 만들어진 MCP 서버를<br><strong>설치만 하면</strong> 바로 사용</p>
+                    <ul style="font-size: 0.8em;">
+                        <li>3rd-party 공식 서버</li>
+                        <li>Databricks 제공 서버</li>
+                    </ul>
+                </div>
+                <div style="border: 2px solid var(--ev-accent); border-radius: 12px; padding: 1.2em; background: rgba(233, 69, 96, 0.05);">
+                    <h3>Custom MCP</h3>
+                    <p style="font-size: 0.85em;">비즈니스 요구에 맞게<br><strong>직접 개발</strong>하는 MCP 서버</p>
+                    <ul style="font-size: 0.8em;">
+                        <li>내부 API 연동</li>
+                        <li>도메인 특화 도구</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                MCP 서버에는 크게 두 가지 접근 방식이 있습니다.
+                Managed MCP는 이미 만들어져 있는 MCP 서버를 설치만 하면 바로 사용할 수 있습니다.
+                3rd-party 벤더가 제공하는 공식 서버나 Databricks가 제공하는 서버가 여기에 해당합니다.
+                Custom MCP는 비즈니스 요구에 맞게 직접 개발하는 MCP 서버입니다.
+                내부 API 연동이나 도메인 특화 도구를 만들 때 필요합니다.
+            </aside>
+        </section>
+
+        <!-- Slide 6: Managed MCP - 3rd-party -->
+        <section>
+            <h2>Managed MCP: 3rd-party</h2>
+            <p style="font-size: 0.85em;">주요 서비스들이 공식 MCP 서버를 제공합니다:</p>
+            <table style="margin-top: 0.8em;">
+                <thead>
+                    <tr>
+                        <th>서비스</th>
+                        <th>제공 기능</th>
+                        <th>사용 예시</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>GitHub</strong></td>
+                        <td>PR, Issue, 코드 검색</td>
+                        <td>"이 PR의 변경사항 요약해줘"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Slack</strong></td>
+                        <td>메시지 읽기/쓰기</td>
+                        <td>"#general 채널에 배포 알림 보내줘"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sentry</strong></td>
+                        <td>에러 모니터링</td>
+                        <td>"최근 24시간 에러 분석해줘"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Playwright</strong></td>
+                        <td>브라우저 자동화</td>
+                        <td>"이 페이지 스크린샷 찍어줘"</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size: 0.8em; color: var(--ev-text-muted); margin-top: 0.5em;">
+                <code>claude mcp add</code> 명령으로 간단히 설치 → 바로 사용 가능
+            </p>
+            <aside class="notes">
+                먼저 3rd-party Managed MCP를 살펴봅시다.
+                GitHub MCP 서버를 설치하면 PR이나 Issue를 자연어로 관리할 수 있고,
+                Slack MCP를 설치하면 Claude Code에서 직접 메시지를 보낼 수 있습니다.
+                Sentry로 에러를 분석하거나, Playwright로 브라우저를 자동화할 수도 있습니다.
+                이런 서버들은 claude mcp add 명령으로 간단히 설치하면 바로 사용할 수 있습니다.
+                직접 코드를 작성할 필요가 없다는 것이 Managed MCP의 큰 장점입니다.
+            </aside>
+        </section>
+
+        <!-- Slide 7: Managed MCP - Databricks -->
+        <section>
+            <h2>Managed MCP: Databricks</h2>
+            <p style="font-size: 0.85em;">Databricks가 <strong>네이티브로 제공</strong>하는 Managed MCP 서버 — UC 권한이 자동 적용됩니다</p>
+            <table style="font-size: 0.75em; margin-top: 0.5em;">
+                <thead>
+                    <tr><th>서버</th><th>기능</th><th>접근</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>UC Functions</strong></td><td>UC 함수를 MCP 도구로 실행</td><td>실행</td></tr>
+                    <tr><td><strong>Genie</strong></td><td>자연어 데이터 질의</td><td>읽기</td></tr>
+                    <tr><td><strong>SQL</strong></td><td>AI 생성 SQL 실행</td><td>읽기/쓰기</td></tr>
+                    <tr><td><strong>Vector Search</strong></td><td>벡터 인덱스 유사 문서 검색</td><td>읽기</td></tr>
+                </tbody>
+            </table>
+            <pre style="font-size: 0.42em; margin-top: 0.5em;"><code class="language-json" data-trim>// .mcp.json — Claude Code 연결 예시
+{ "databricks-sql": { "type": "streamable-http",
+    "url": "https://&lt;workspace&gt;/api/2.0/mcp/sql",
+    "headers": { "Authorization": "Bearer ..." } } }</code></pre>
+            <p style="font-size: 0.7em; margin-top: 0.3em; color: var(--ev-text-muted);">
+                <a href="https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp" target="_blank">공식 문서</a>
+                &nbsp;|&nbsp; <a href="https://docs.databricks.com/aws/en/generative-ai/mcp/connect-external-services" target="_blank">외부 클라이언트 연결 가이드</a>
+            </p>
+            <aside class="notes">
+                Databricks가 네이티브로 제공하는 Managed MCP 서버는 현재 4가지입니다.
+                UC Functions는 Unity Catalog에 등록된 함수를 MCP 도구로 실행합니다.
+                Genie는 Genie Space를 통해 자연어로 데이터를 질의합니다. 읽기 전용입니다.
+                SQL은 AI가 생성한 SQL을 직접 실행할 수 있으며 Claude Code, Cursor 등과 연동됩니다.
+                Vector Search는 벡터 인덱스를 검색해 유사한 문서를 찾습니다. Managed Embeddings 필수입니다.
+                모든 서버에 Unity Catalog 권한이 자동 적용되어, 사용자나 에이전트가 허가된 데이터만 접근합니다.
+                Claude Code에서 연결하려면 .mcp.json에 streamable-http 타입으로 워크스페이스 URL을 지정하면 됩니다.
+                인증은 PAT 또는 OAuth를 사용할 수 있고, 프로덕션에서는 OAuth가 권장됩니다.
+                공식 문서 링크와 외부 클라이언트 연결 가이드를 참고하세요.
+            </aside>
+        </section>
+
+        <!-- Slide 8: Custom MCP — 왜 필요한가? -->
+        <section>
+            <h2>Custom MCP: 왜 필요한가?</h2>
+            <p style="font-size: 0.85em;">Managed MCP만으로는 커버할 수 없는 영역이 있습니다:</p>
+            <div style="display: flex; flex-direction: column; gap: 0.8em; margin-top: 1em;">
+                <div style="display: flex; align-items: center; gap: 1em; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.8em 1em;">
+                    <span style="font-size: 1.5em; min-width: 2em; text-align: center;">1</span>
+                    <div>
+                        <strong>내부 API 연동</strong>
+                        <span style="font-size: 0.8em; color: var(--ev-text-muted);"> — 사내 시스템, 레거시 API, 커스텀 서비스</span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1em; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.8em 1em;">
+                    <span style="font-size: 1.5em; min-width: 2em; text-align: center;">2</span>
+                    <div>
+                        <strong>비즈니스 로직 캡슐화</strong>
+                        <span style="font-size: 0.8em; color: var(--ev-text-muted);"> — 승인 워크플로우, 데이터 검증, 규칙 엔진</span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1em; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.8em 1em;">
+                    <span style="font-size: 1.5em; min-width: 2em; text-align: center;">3</span>
+                    <div>
+                        <strong>도메인 특화 도구</strong>
+                        <span style="font-size: 0.8em; color: var(--ev-text-muted);"> — ML 파이프라인 관리, 데이터 품질 체크, ETL 오케스트레이션</span>
+                    </div>
+                </div>
+            </div>
+            <div class="emphasis-box" style="margin-top: 1em;">
+                <p>Managed MCP = <strong>범용 도구</strong> &nbsp;/&nbsp; Custom MCP = <strong>우리 팀만의 도구</strong></p>
+            </div>
+            <aside class="notes">
+                그렇다면 Custom MCP는 왜 필요할까요?
+                첫째, 사내 시스템이나 레거시 API 등 내부 API를 연동해야 할 때입니다.
+                이런 시스템은 공식 MCP 서버가 존재하지 않습니다.
+                둘째, 승인 워크플로우나 데이터 검증 같은 비즈니스 로직을 캡슐화할 때입니다.
+                셋째, ML 파이프라인 관리나 데이터 품질 체크 같은 도메인 특화 도구가 필요할 때입니다.
+                Managed MCP가 범용 도구라면, Custom MCP는 우리 팀만의 맞춤 도구입니다.
+            </aside>
+        </section>
+
+        <!-- Slide 9: Managed vs Custom 비교표 -->
+        <section>
+            <h2>Managed vs Custom 비교</h2>
+            <table style="font-size: 0.65em;">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th style="color: #4ade80;">Managed MCP</th>
+                        <th style="color: var(--ev-accent);">Custom MCP<br><small style="font-weight: normal;">(Self-hosting)</small></th>
+                        <th style="color: #60a5fa;">Custom MCP<br><small style="font-weight: normal;">(Databricks-hosting)</small></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>설치</strong></td>
+                        <td><code>claude mcp add</code></td>
+                        <td>직접 개발 + 자체 서버 배포</td>
+                        <td>직접 개발 + Databricks Apps 배포</td>
+                    </tr>
+                    <tr>
+                        <td><strong>관리</strong></td>
+                        <td>벤더가 업데이트</td>
+                        <td>자체 유지보수 + 인프라 관리</td>
+                        <td>자체 유지보수, 인프라는 서버리스</td>
+                    </tr>
+                    <tr>
+                        <td><strong>유연성</strong></td>
+                        <td>제공된 기능만 사용</td>
+                        <td>무한한 커스터마이징</td>
+                        <td>무한한 커스터마이징</td>
+                    </tr>
+                    <tr>
+                        <td><strong>권한 관리</strong></td>
+                        <td>벤더별 인증 설정</td>
+                        <td>자체 인증/인가 구현</td>
+                        <td>UC 권한 자동 상속</td>
+                    </tr>
+                </tbody>
+            </table>
+            <aside class="notes">
+                Custom MCP를 어디에 호스팅하느냐에 따라 큰 차이가 생깁니다.
+                Self-hosting은 자체 서버에 배포하므로 인프라 관리와 인증/인가를 직접 구현해야 합니다.
+                반면 Databricks-hosting은 Databricks Apps에 서버리스로 배포되고, UC 권한이 자동 적용되어 별도 보안 로직이 필요 없습니다.
+                유연성은 둘 다 동일하지만, Databricks 데이터를 다루는 경우라면 Databricks-hosting이 거버넌스와 인프라 면에서 훨씬 유리합니다.
+            </aside>
+        </section>
+
+        <!-- Slide 10: Databricks가 제공하는 가치 -->
+        <section>
+            <h2>Databricks가 제공하는 가치</h2>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5em; margin-top: 1em;">
+                <div style="display: flex; gap: 1em; width: 90%;">
+                    <div style="flex: 1; border: 2px solid #4ade80; border-radius: 12px; padding: 1em; text-align: center; background: rgba(74, 222, 128, 0.05);">
+                        <h3 style="color: #4ade80; font-size: 0.9em;">데이터 거버넌스</h3>
+                        <p style="font-size: 0.75em; color: var(--ev-text-muted);">Unity Catalog<br>자동 권한 상속 · 감사 로그 · 리니지</p>
+                    </div>
+                    <div style="flex: 1; border: 2px solid #60a5fa; border-radius: 12px; padding: 1em; text-align: center; background: rgba(96, 165, 250, 0.05);">
+                        <h3 style="color: #60a5fa; font-size: 0.9em;">AI 모델</h3>
+                        <p style="font-size: 0.75em; color: var(--ev-text-muted);">Foundation Models<br>Model Serving</p>
+                    </div>
+                    <div style="flex: 1; border: 2px solid var(--ev-accent); border-radius: 12px; padding: 1em; text-align: center; background: rgba(233, 69, 96, 0.05);">
+                        <h3 style="font-size: 0.9em;">인프라</h3>
+                        <p style="font-size: 0.75em; color: var(--ev-text-muted);">Databricks Apps<br>서버리스 배포</p>
+                    </div>
+                </div>
+                <div style="font-size: 1.5em; color: var(--ev-text-muted);">↓</div>
+                <div style="border: 2px solid var(--ev-accent); border-radius: 12px; padding: 0.8em 2em; background: rgba(233, 69, 96, 0.1); text-align: center;">
+                    <strong style="font-size: 1.1em;">MCP 서버를 만들고 → UC 권한이 자동 적용되고 → 서버리스로 배포</strong>
+                </div>
+                <p style="font-size: 0.7em; color: var(--ev-text-muted); margin-top: 0.5em;">
+                    예: UC에서 테이블 접근 권한이 없는 사용자는 MCP를 통해서도 해당 데이터를 조회할 수 없음 — <strong style="color: #4ade80;">별도 보안 로직 불필요</strong>
+                </p>
+            </div>
+            <aside class="notes">
+                Databricks가 MCP 생태계에서 제공하는 가치는 세 가지가 결합된 것입니다.
+                첫째, Unity Catalog 기반의 데이터 거버넌스입니다. UC 권한이 MCP에 자동 상속되고, 감사 로그와 리니지를 관리합니다.
+                예를 들어, UC에서 테이블 접근 권한이 없는 사용자는 MCP를 통해서도 해당 데이터를 조회할 수 없습니다. 별도의 보안 로직 구현이 필요 없습니다.
+                둘째, Foundation Models와 Model Serving으로 AI 모델을 제공합니다.
+                셋째, Databricks Apps로 서버리스 인프라를 제공합니다.
+                이 세 가지가 결합되면, MCP 서버를 만들기만 하면 UC 권한이 자동으로 적용되고 서버리스로 배포할 수 있습니다.
+                다른 플랫폼에서는 이 세 가지를 각각 별도로 구축해야 합니다.
+            </aside>
+        </section>
+
+        <!-- Slide 11: 이런 MCP를 만들 수 있습니다 -->
+        <section>
+            <h2>이런 MCP를 만들 수 있습니다</h2>
+            <p style="font-size: 0.85em;">Databricks 위에서 Custom MCP로 만들면 효과적인 사례:</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin-top: 1em;">
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.8em 1em; border-left: 3px solid #4ade80;">
+                    <strong style="font-size: 0.9em;">파이프라인 모니터</strong>
+                    <p style="font-size: 0.7em; color: var(--ev-text-muted); margin: 0.3em 0 0;">"어제 실패한 ETL 잡 알려줘"<br>→ Jobs API 연동</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.8em 1em; border-left: 3px solid #60a5fa;">
+                    <strong style="font-size: 0.9em;">비용 트래커</strong>
+                    <p style="font-size: 0.7em; color: var(--ev-text-muted); margin: 0.3em 0 0;">"이번 달 팀 클러스터 비용 분석해줘"<br>→ system.billing 테이블 조회</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.8em 1em; border-left: 3px solid var(--ev-accent);">
+                    <strong style="font-size: 0.9em;">데이터 품질 체커</strong>
+                    <p style="font-size: 0.7em; color: var(--ev-text-muted); margin: 0.3em 0 0;">"주문 테이블 품질 체크해줘"<br>→ 검증 규칙 실행</p>
+                </div>
+                <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 0.8em 1em; border-left: 3px solid #c084fc;">
+                    <strong style="font-size: 0.9em;">모델 레지스트리</strong>
+                    <p style="font-size: 0.7em; color: var(--ev-text-muted); margin: 0.3em 0 0;">"프로덕션 모델 최근 성능 보여줘"<br>→ MLflow API 연동</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 0.8em; font-size: 0.85em;">
+                모두 <strong>자연어 한 마디</strong>로 실행 — MCP가 복잡한 API 호출을 대신합니다
+            </p>
+            <aside class="notes">
+                Databricks 위에서 Custom MCP를 만들면 어떤 것들이 가능한지 구체적 사례를 봅시다.
+                파이프라인 모니터는 Jobs API를 연동해서 실패한 ETL 잡을 자연어로 조회합니다.
+                비용 트래커는 system.billing 시스템 테이블을 조회해서 클러스터 비용을 분석합니다.
+                데이터 품질 체커는 Great Expectations 같은 검증 규칙을 MCP 도구로 래핑합니다.
+                모델 레지스트리는 MLflow API를 연동해서 모델 성능 지표를 확인합니다.
+                이 모든 것들이 자연어 한 마디로 가능해집니다.
+                핵심은 복잡한 API 호출을 MCP가 추상화하고,
+                사용자는 자연어로만 요청하면 된다는 것입니다.
+            </aside>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Part 3: Custom MCP 만들기 (7장)              -->
+        <!-- ============================================ -->
+
+        <!-- Slide 12: FastMCP 소개 -->
+
+        <section>
+            <h2>FastMCP 소개</h2>
+            <div class="emphasis-box">
+                <p><strong>FastMCP</strong>: Python으로 MCP 서버를 <em>가장 쉽게</em> 만드는 방법</p>
+            </div>
+            <div class="columns" style="margin-top: 1em;">
+                <div>
+                    <h3>특징</h3>
+                    <ul>
+                        <li>데코레이터 기반의 직관적 API</li>
+                        <li>타입 힌트에서 자동으로 스키마 생성</li>
+                        <li>docstring이 도구 설명이 됨</li>
+                    </ul>
+                </div>
+            </div>
+            <aside class="notes">
+                FastMCP는 Python으로 MCP 서버를 가장 쉽게 만들 수 있는 라이브러리입니다.
+                FastAPI에서 영감을 받아, 데코레이터 기반의 직관적인 API를 제공합니다.
+                Python 타입 힌트에서 자동으로 JSON Schema를 생성하고,
+                함수의 docstring이 도구의 설명으로 자동 변환됩니다.
+            </aside>
+        </section>
+
+        <!-- Slide 13: FastMCP 핵심 패턴 -->
+        <section>
+            <h2>FastMCP 핵심 패턴</h2>
+            <pre><code class="language-python" data-trim data-line-numbers="1|3|5-8|10-11">from fastmcp import FastMCP
+
+mcp = FastMCP("서버 이름")           # 1. 서버 인스턴스 생성
+
+@mcp.tool()                           # 2. 도구 등록
+def my_tool(param: str) -> str:       #    타입 힌트 → JSON Schema
+    """도구 설명 (AI가 읽는 텍스트)"""  #    docstring → description
+    return f"결과: {param}"
+
+if __name__ == "__main__":
+    mcp.run()                         # 3. 서버 실행</code></pre>
+            <div style="margin-top: 1em;">
+                <h3>3단계 패턴</h3>
+                <ol style="font-size: 0.85em;">
+                    <li><code>FastMCP("이름")</code> — 서버 인스턴스 생성</li>
+                    <li><code>@mcp.tool()</code> — 데코레이터로 도구 등록</li>
+                    <li><code>mcp.run()</code> — 서버 실행</li>
+                </ol>
+            </div>
+            <aside class="notes">
+                FastMCP로 MCP 서버를 만드는 핵심 패턴은 3단계입니다.
+                첫째, FastMCP 인스턴스를 생성합니다.
+                둘째, @mcp.tool() 데코레이터로 함수를 도구로 등록합니다.
+                이때 타입 힌트가 자동으로 JSON Schema가 되고, docstring이 도구 설명이 됩니다.
+                셋째, mcp.run()으로 서버를 실행합니다.
+                이 패턴만 기억하면 어떤 MCP 서버든 만들 수 있습니다.
+                실습에서 이 패턴을 직접 적용해봅니다.
+            </aside>
+        </section>
+
+        <!-- Slide 14: 실습 안내 -->
+        <section>
+            <h2>실습: Claude Code로 MCP 서버 만들기!</h2>
+            <div class="emphasis-box">
+                <h3>실습 순서 (10분)</h3>
+                <ol>
+                    <li><strong>스켈레톤 확인</strong>: exercise 파일의 TODO 주석 확인</li>
+                    <li><strong>Claude Code로 구현</strong>: TODO를 구현해달라고 요청</li>
+                    <li><strong>테스트</strong>: MCP 서버 실행 및 Claude Code 연결</li>
+                </ol>
+            </div>
+            <div style="margin-top: 1em;">
+                <h3>Claude Code 워크플로우</h3>
+                <pre><code class="language-bash" data-trim># 1. 프로젝트 루트에서 Claude Code 실행
+claude
+
+# 2. @로 파일 컨텍스트 추가하여 구현 요청
+> @03-mcp-architecture/exercise_01_hello_mcp.py 의 TODO를 구현해줘
+
+# 3. MCP 서버 테스트 실행
+uv run --with fastmcp fastmcp run \
+    03-mcp-architecture/exercise_01_hello_mcp.py</code></pre>
+            </div>
+            <aside class="notes">
+                이제 직접 실습해봅시다! 총 10분 정도 시간을 드립니다.
+                이번 실습은 Vibe Coding 방식으로 진행합니다.
+                중요한 점은 프로젝트 루트에서 Claude Code를 실행하는 것입니다.
+                cd로 하위 디렉토리에 들어가면 프로젝트 루트의 CLAUDE.md나 .mcp.json 등
+                프로젝트 설정이 적용되지 않습니다.
+                대신 @를 사용해서 파일 컨텍스트를 직접 추가하면
+                프로젝트 설정이 유지되면서도 원하는 파일을 참조할 수 있습니다.
+                시간이 남으면 Exercise 02도 같은 방식으로 진행하세요.
+            </aside>
+        </section>
+
+        <!-- Slide 15: MCP 서버 등록하기 -->
+        <section>
+            <h2>MCP 서버 등록하기</h2>
+            <div style="display: flex; align-items: flex-start; gap: 1em;">
+                <div style="flex: 1;">
+                    <h3>① .mcp.json 생성</h3>
+                    <pre><code class="language-bash" data-trim># 프로젝트 루트에 설정 파일 생성
+cat > .mcp.json << 'EOF'
+{
+  "mcpServers": {
+    "hello-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run", "--with", "fastmcp",
+        "fastmcp", "run",
+        "03-mcp-architecture/exercise_01_hello_mcp.py"
+      ]
+    }
+  }
+}
+EOF</code></pre>
+                </div>
+                <div style="flex: 0.7;">
+                    <h3>② Claude Code 재시작</h3>
+                    <pre><code class="language-bash" data-trim># Claude Code 종료 후 다시 실행
+/exit
+claude</code></pre>
+                    <h3 style="margin-top: 1em;">③ 연결 확인</h3>
+                    <pre><code class="language-bash" data-trim>/mcp</code></pre>
+                    <p style="font-size: 0.8em; color: var(--ev-text-muted);">
+                        hello-mcp 서버가 목록에<br>표시되면 성공!
+                    </p>
+                </div>
+            </div>
+            <aside class="notes">
+                MCP 서버를 구현했으면 Claude Code에 등록하는 과정입니다.
+                먼저 프로젝트 루트의 .mcp.json 파일을 열어
+                mcpServers 섹션에 서버 정보를 추가합니다.
+                경로는 반드시 프로젝트 루트 기준으로 작성해야 합니다.
+                설정을 저장한 뒤 Claude Code를 재시작해야 새 서버가 로드됩니다.
+                /mcp 명령어를 실행하면 등록된 MCP 서버 목록과 연결 상태를 확인할 수 있습니다.
+                hello-mcp가 목록에 보이면 정상적으로 연결된 것입니다.
+            </aside>
+        </section>
+
+        <!-- Slide 16: MCP 서버 사용해보기 -->
+        <section>
+            <h2>MCP 서버 사용해보기</h2>
+            <div class="emphasis-box">
+                <p style="font-size: 1.1em;">등록된 MCP 서버에 자연어로 요청해보세요</p>
+            </div>
+            <div style="display: flex; gap: 1.5em; margin-top: 0.8em;">
+                <!-- 왼쪽: echo 도구 -->
+                <div style="flex: 1;">
+                    <pre style="font-size: 0.48em;"><code class="language-bash" data-trim>> echo 도구로 "Hello MCP!"를 보내줘</code></pre>
+                    <div style="background: var(--ev-code-bg); border: 1px solid #333; border-radius: 8px; padding: 0.6em 0.8em; margin-top: 0.3em; font-family: monospace; font-size: 0.38em; line-height: 1.6; text-align: left;">
+                        <div><span style="color: #a6e3a1;">⏺</span> <strong style="color: #cdd6f4;">hello-mcp - echo (MCP)</strong><span style="color: #9399b2;">(message: "Hello MCP!")</span></div>
+                        <div style="color: #585b70;">&nbsp;&nbsp;⎿&nbsp;&nbsp;{</div>
+                        <div style="color: #9399b2;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89b4fa;">"result"</span>: <span style="color: #a6e3a1;">"Echo: Hello MCP!"</span></div>
+                        <div style="color: #585b70;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+                        <div style="margin-top: 0.5em;"><span style="color: #a6e3a1;">⏺</span> <span style="color: #cdd6f4;">hello-mcp MCP 서버의 echo 도구로 메시지를 보냈고,</span></div>
+                        <div><span style="color: #cdd6f4;">&nbsp;&nbsp;응답으로 <strong>"Echo: Hello MCP!"</strong>가 돌아왔습니다.</span></div>
+                    </div>
+                </div>
+                <!-- 오른쪽: greet 도구 -->
+                <div style="flex: 1;">
+                    <pre style="font-size: 0.48em;"><code class="language-bash" data-trim>> 내 이름은 홍길동이야, 인사해줘</code></pre>
+                    <div style="background: var(--ev-code-bg); border: 1px solid #333; border-radius: 8px; padding: 0.6em 0.8em; margin-top: 0.3em; font-family: monospace; font-size: 0.38em; line-height: 1.6; text-align: left;">
+                        <div><span style="color: #a6e3a1;">⏺</span> <strong style="color: #cdd6f4;">hello-mcp - greet (MCP)</strong><span style="color: #9399b2;">(name: "홍길동")</span></div>
+                        <div style="color: #585b70;">&nbsp;&nbsp;⎿&nbsp;&nbsp;{</div>
+                        <div style="color: #9399b2;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #89b4fa;">"result"</span>: <span style="color: #a6e3a1;">"안녕하세요, 홍길동님! 반갑습니다."</span></div>
+                        <div style="color: #585b70;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+                        <div style="margin-top: 0.5em;"><span style="color: #a6e3a1;">⏺</span> <span style="color: #cdd6f4;">hello-mcp MCP 서버의 greet 도구를 사용했습니다:</span></div>
+                        <div><span style="color: #cdd6f4;">&nbsp;&nbsp;"안녕하세요, 홍길동님! 반갑습니다."</span></div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 0.8em; text-align: center;">
+                <p style="font-size: 0.9em;">
+                    <strong>Discovery</strong> → <strong>도구 선택</strong> → <strong>실행</strong> — 자연어만으로 MCP 도구가 호출됩니다!
+                </p>
+            </div>
+            <aside class="notes">
+                등록된 hello-mcp 서버를 실제로 사용해봅시다.
+                자연어로 요청하면 AI가 자동으로 처리합니다.
+                왼쪽: "echo 도구로 Hello MCP를 보내줘"라고 하면
+                AI가 echo 도구를 발견(Discovery)하고 호출합니다.
+                오른쪽: "내 이름은 홍길동이야, 인사해줘"라고 하면
+                greet 도구를 찾아서 이름을 인자로 전달합니다.
+                사용자가 도구 이름이나 파라미터를 직접 지정하지 않았는데도
+                AI가 자동으로 적절한 도구를 찾아서 호출하는 것이
+                MCP의 Discovery 메커니즘이자 핵심 가치입니다.
+            </aside>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- Part 4: 정리 (1장)                           -->
+        <!-- ============================================ -->
+
+        <!-- Slide 18: 정리 & Q&A -->
+        <section>
+            <h2>정리 &amp; Q&amp;A</h2>
+            <div class="emphasis-box">
+                <ul style="font-size: 0.85em;">
+                    <li><strong>MCP</strong> &mdash; AI와 도구의 표준 프로토콜 (USB-C)</li>
+                    <li><strong>Managed MCP</strong> &mdash; 3rd-party + Databricks 제공</li>
+                    <li><strong>Custom MCP</strong> &mdash; 내부 API, 비즈니스 로직</li>
+                    <li><strong>Databricks 가치</strong> &mdash; 거버넌스 + AI + 인프라</li>
+                    <li><strong>FastMCP</strong> &mdash; 데코레이터로 쉽게 서버 구현</li>
+                </ul>
+            </div>
+            <p style="margin-top: 1.5em; text-align: center; font-size: 1.2em; color: var(--ev-accent);">
+                질문이 있으신가요?
+            </p>
+            <div class="nav-btn-group">
+                <a href="../../index.html" class="nav-btn nav-btn-secondary">&larr; 홈으로 돌아가기</a>
+                <a href="../04-genie-mcp/index.html" class="nav-btn nav-btn-primary">다음 섹션 이동 &rarr;</a>
+            </div>
+            <aside class="notes">
+                이번 섹션의 핵심 내용을 정리해봅시다.
+                MCP는 AI 모델과 도구 사이의 표준 프로토콜입니다.
+                Managed MCP는 3rd-party와 Databricks가 제공하는 기성 서버이고,
+                Custom MCP는 내부 API와 비즈니스 로직을 위해 직접 개발하는 서버입니다.
+                Databricks는 거버넌스, AI 모델, 인프라를 결합한 가치를 제공합니다.
+                FastMCP로 쉽게 서버를 구현하고 로컬에서 테스트할 수 있습니다.
+                질문이 있으시면 지금 받겠습니다.
+                다음 섹션은 Genie MCP입니다.
+            </aside>
+        </section>
+
+    </div></div>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({ hash: true, slideNumber: true, plugins: [RevealNotes, RevealHighlight] });
+    </script>
+    <script src="../../shared/scripts/sidebar.js"></script>
+    <script src="../../shared/scripts/copy-code.js"></script>
+</body>
+</html>

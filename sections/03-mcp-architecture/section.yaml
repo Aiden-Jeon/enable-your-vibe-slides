@@ -1,0 +1,13 @@
+number: "03"
+title: "MCP: Managed vs Custom MCP"
+part: 1
+duration_minutes: 30
+type: "lecture+hands-on"
+objectives:
+  - "MCP(Model Context Protocol)의 개념과 필요성 이해"
+  - "Managed MCP와 Custom MCP의 차이 이해"
+  - "Databricks MCP 생태계(Unity Catalog, Genie 등)의 가치 이해"
+  - "Custom MCP 서버를 만들고 Databricks Apps로 배포하기"
+slides: "index.html"
+prerequisites:
+  - "02-claude-code-features"

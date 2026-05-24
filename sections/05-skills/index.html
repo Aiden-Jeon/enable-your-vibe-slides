@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <title>05 - Skills - Enable Your Vibe</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+    <link rel="stylesheet" href="../../shared/assets/theme.css">
+    <style>
+        /* Section-specific styles */
+        .reveal .skill-card {
+            background: var(--ev-bg-alt);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 1em 1.2em;
+            margin: 0.5em 0;
+        }
+        .reveal .skill-card h4 {
+            color: var(--ev-accent-light);
+            margin: 0 0 0.3em 0;
+            font-size: 1em;
+        }
+        .reveal .skill-card p {
+            margin: 0;
+            font-size: 0.85em;
+            color: var(--ev-text-muted);
+        }
+        .reveal .principle-box {
+            background: var(--ev-bg-alt);
+            border-left: 4px solid var(--ev-accent);
+            border-radius: 0 8px 8px 0;
+            padding: 0.8em 1.2em;
+            margin: 0.6em 0;
+        }
+        .reveal .principle-box h4 {
+            color: var(--ev-accent-light);
+            margin: 0 0 0.2em 0;
+            font-size: 0.95em;
+        }
+        .reveal .principle-box p {
+            margin: 0;
+            font-size: 0.8em;
+            color: var(--ev-text-muted);
+        }
+        .reveal .tree-diagram {
+            font-family: "Courier New", monospace;
+            text-align: left;
+            font-size: 0.7em;
+            line-height: 1.6;
+            background: var(--ev-code-bg);
+            padding: 1.2em 1.5em;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        .reveal .tree-diagram .dir {
+            color: var(--ev-accent-light);
+            font-weight: bold;
+        }
+        .reveal .tree-diagram .file {
+            color: var(--ev-text);
+        }
+        .reveal .tree-diagram .desc {
+            color: var(--ev-text-muted);
+        }
+        .reveal .section-number {
+            font-size: 0.5em;
+            color: var(--ev-text-muted);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .reveal .subtitle {
+            color: var(--ev-accent-light);
+            font-size: 1.2em;
+            margin-top: 0.2em;
+        }
+        .reveal .badge {
+            display: inline-block;
+            background: var(--ev-accent);
+            color: white;
+            font-size: 0.6em;
+            padding: 0.2em 0.6em;
+            border-radius: 20px;
+            vertical-align: middle;
+            margin-left: 0.5em;
+        }
+        .reveal .md-section {
+            background: var(--ev-bg-alt);
+            border: 1px solid var(--ev-accent);
+            border-radius: 8px;
+            padding: 0.8em 1.2em;
+            margin: 0.4em 0;
+        }
+        .reveal .md-section h4 {
+            color: var(--ev-accent-light);
+            margin: 0 0 0.3em 0;
+            font-size: 0.9em;
+        }
+        .reveal .md-section p,
+        .reveal .md-section ul {
+            font-size: 0.8em;
+            margin: 0;
+            color: var(--ev-text-muted);
+        }
+        .reveal .exercise-box {
+            background: var(--ev-bg-alt);
+            border: 2px solid var(--ev-accent);
+            border-radius: 12px;
+            padding: 1.2em 1.5em;
+            margin: 0.8em 0;
+        }
+        .reveal .exercise-box h4 {
+            color: var(--ev-accent);
+            margin: 0 0 0.5em 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <button id="sidebar-toggle" class="sidebar-toggle"><span></span><span></span><span></span></button>
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Enable Your Vibe</h2>
+            <p>Vibe Coding 핸즈온 세션</p>
+        </div>
+        <ul class="sidebar-sections"></ul>
+    </nav>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section>
+                <p class="section-number">Section 05</p>
+                <h1>Skills</h1>
+                <p class="subtitle">개념에서 실전까지</p>
+                <br>
+                <p style="font-size: 0.7em; color: var(--ev-text-muted);">
+                    Enable Your Vibe &mdash; AI-Powered Development Hands-on
+                </p>
+                <p style="font-size: 0.6em; color: var(--ev-text-muted);">
+                    30분 | 강의+실습
+                </p>
+                <aside class="notes">
+                    섹션 5를 시작합니다. 이번 세션에서는 Claude Code의 확장 체계인 Skills 생태계를 이해하고, 직접 나만의 Skill을 만들어봅니다.
+                    MCP가 외부 도구 연결이라면, Skills는 Claude Code 자체의 행동 패턴을 정의하는 방법입니다.
+                    개념 설명 후 바로 실습으로 이어지는 통합 세션입니다.
+                </aside>
+            </section>
+
+            <!-- Slide 2: 학습 목표 -->
+            <section>
+                <h2>학습 목표</h2>
+                <ul>
+                    <li>Claude Code의 <strong>Skills</strong> 개념 이해</li>
+                    <li><code>SKILL.md</code> 파일 구조와 작성법 학습</li>
+                    <li><strong>레퍼런스 파일</strong>을 활용하여 일관된 품질의 코드 생성</li>
+                    <li>직접 <strong>Custom Skill</strong>을 만들어 팀에서 활용</li>
+                </ul>
+                <aside class="notes">
+                    학습 목표를 살펴보겠습니다.
+                    Skills가 무엇인지 정확히 이해합니다.
+                    SKILL.md 파일을 직접 작성할 수 있을 정도로 구조를 파악합니다.
+                    레퍼런스 파일을 활용해서 AI가 항상 팀 컨벤션에 맞는 코드를 생성하게 합니다.
+                    마지막으로 실습을 통해 실제로 Custom Skill을 만들어봅니다.
+                </aside>
+            </section>
+
+            <!-- Slide 3: Claude Code 확장 체계 개요 -->
+            <section>
+                <h2>Claude Code의 확장 체계</h2>
+                <p>Claude Code를 커스터마이징하는 세 가지 방법</p>
+                <div>
+                    <div style="text-align: center; margin-bottom: 1.5em; padding: 0.8em; background: rgba(233, 69, 96, 0.1); border-radius: 8px; border: 2px solid var(--ev-accent);">
+                        <strong style="font-size: 1.1em;">Claude Code 확장 체계</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-around; gap: 1.5em;">
+                        <!-- Skills -->
+                        <div style="flex: 1; border: 2px solid var(--ev-accent); border-radius: 12px; padding: 1.5em; background: rgba(233, 69, 96, 0.05); text-align: center;">
+                            <h3 style="margin-top: 0; color: var(--ev-accent);">Skills</h3>
+                            <div style="display: flex; flex-direction: column; gap: 0.8em; margin-top: 1em;">
+                                <div style="font-size: 0.95em;"><strong>/명령어 호출</strong></div>
+                                <div style="font-size: 0.9em; color: var(--ev-text-muted);">SKILL.md</div>
+                                <div style="font-size: 0.9em;">워크플로우</div>
+                            </div>
+                        </div>
+
+                        <!-- Agents -->
+                        <div style="flex: 1; border: 2px solid #4ade80; border-radius: 12px; padding: 1.5em; background: rgba(74, 222, 128, 0.05); text-align: center;">
+                            <h3 style="margin-top: 0; color: #4ade80;">Agents</h3>
+                            <div style="display: flex; flex-direction: column; gap: 0.8em; margin-top: 1em;">
+                                <div style="font-size: 0.95em;"><strong>@에이전트</strong></div>
+                                <div style="font-size: 0.9em; color: var(--ev-text-muted);">agent.md</div>
+                                <div style="font-size: 0.9em;">전문 역할</div>
+                            </div>
+                        </div>
+
+                        <!-- Hooks -->
+                        <div style="flex: 1; border: 2px solid #60a5fa; border-radius: 12px; padding: 1.5em; background: rgba(96, 165, 250, 0.05); text-align: center;">
+                            <h3 style="margin-top: 0; color: #60a5fa;">Hooks</h3>
+                            <div style="display: flex; flex-direction: column; gap: 0.8em; margin-top: 1em;">
+                                <div style="font-size: 0.95em;"><strong>이벤트 트리거</strong></div>
+                                <div style="font-size: 0.9em; color: var(--ev-text-muted);">hooks 설정</div>
+                                <div style="font-size: 0.9em;">자동화</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Claude Code를 확장하는 방법은 크게 세 가지입니다.
+                    Skills: 슬래시 명령어로 호출하는 커스텀 워크플로우.
+                    Agents: 특정 역할에 특화된 AI 에이전트.
+                    Hooks: 특정 이벤트에 자동으로 트리거되는 스크립트.
+                    이번 섹션에서는 Skills를 중심으로 다루고, Agents도 함께 살펴봅니다.
+                </aside>
+            </section>
+
+            <!-- Slide 4: Skills란? -->
+            <section>
+                <h2>Skills란?</h2>
+                <p style="font-size: 0.85em; color: var(--ev-text-muted);">"이 작업은 항상 이 절차대로 해줘"를 코드화한 것</p>
+                <div class="columns">
+                    <div>
+                        <div class="diagram">
+<pre style="background: transparent; border: none; box-shadow: none; text-align: left; font-size: 0.7em;">
+.claude/skills/slide-deck/
+├── SKILL.md              ← 워크플로우 정의
+└── references/
+    └── conventions.md    ← 상세 가이드라인
+</pre>
+                        </div>
+                        <ul style="font-size: 0.75em;">
+                            <li><strong style="color: var(--ev-accent);">폴더 이름 = 슬래시 커맨드 이름</strong><br>
+                                <span style="color: var(--ev-text-muted);"><code>slide-deck/</code> → <code>/slide-deck</code></span></li>
+                            <li><code>SKILL.md</code> — 수행 절차를 정의하는 <strong>필수</strong> 파일</li>
+                            <li><code>references/</code> — 컨벤션·템플릿·예시 등 상세 가이드 (선택)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="emphasis-box">
+                            <p style="font-size: 0.8em; margin: 0;"><strong>핵심 아이디어</strong></p>
+                            <ul style="font-size: 0.75em; margin: 0.3em 0 0 0;">
+                                <li><code>SKILL.md</code>로 정의하는 <strong>커스텀 슬래시 커맨드</strong></li>
+                                <li>Claude Code가 특정 작업을 <strong>일관된 방식</strong>으로 수행</li>
+                                <li>호출: <code>/skill-name</code> 또는 자동 인식</li>
+                            </ul>
+                        </div>
+                        <p style="font-size: 0.55em; margin-top: 0.8em; color: var(--ev-text-muted);">
+                            참고: <a href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?hsLang=en" target="_blank" style="color: var(--ev-accent-light);">The Complete Guide to Building Skills for Claude (PDF)</a>
+                        </p>
+                    </div>
+                </div>
+                <aside class="notes">
+                    Skills의 핵심 개념을 설명합니다.
+                    왼쪽의 디렉토리 구조를 보세요. .claude/skills/ 아래에 스킬 이름으로 폴더를 만듭니다.
+                    폴더 이름이 곧 슬래시 커맨드 이름이 됩니다. slide-deck 폴더를 만들면 /slide-deck으로 호출합니다.
+                    각 폴더에는 SKILL.md가 필수이고, 상세 가이드라인이 필요하면 references 디렉토리에 넣습니다.
+                    이제 다음 슬라이드부터 SKILL.md, 그리고 references 파일을 순서대로 살펴보겠습니다.
+                </aside>
+            </section>
+
+            <!-- Slide 5: SKILL.md 구조 & 작성법 (통합) -->
+            <section>
+                <h2>SKILL.md 파일 구조</h2>
+                <div class="columns">
+                    <div>
+                        <pre><code class="language-markdown" data-trim>
+# 스킬-이름 스킬
+
+스킬에 대한 한줄 설명
+
+## 사용법
+/skill-name [파라미터1] [파라미터2]
+
+## 입력
+- **파라미터1**: 설명
+- **파라미터2**: 설명
+
+## 처리 절차
+1. 레퍼런스 파일을 읽어 컨벤션 확인
+2. 입력을 분석하여 구성 결정
+3. 결과물 생성
+4. 지정 경로에 저장
+
+## 출력
+- 생성되는 파일 경로와 설명
+                        </code></pre>
+                    </div>
+                    <div>
+                        <div class="md-section">
+                            <h4>사용법 섹션</h4>
+                            <p>Skill을 호출하는 방법과 전달할 인자를 정의</p>
+                        </div>
+                        <div class="md-section">
+                            <h4>처리 절차 섹션</h4>
+                            <p>가장 중요! 단계별 수행 절차를 순서대로 기술</p>
+                        </div>
+                        <div class="md-section">
+                            <h4>출력 형식 섹션</h4>
+                            <p>최종 결과물의 형태와 포맷을 명시</p>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    SKILL.md의 기본 구조입니다.
+                    왼쪽에 전체 템플릿이 있고, 오른쪽에 각 섹션의 역할을 설명합니다.
+                    사용법 섹션에서는 슬래시 명령과 인자를 정의합니다.
+                    처리 절차 섹션은 가장 중요한 부분으로, AI가 어떤 순서로 작업을 수행할지 기술합니다.
+                    출력 형식 섹션에서는 최종 결과물이 어떤 형태인지 명시합니다.
+                    이 세 가지 섹션만 잘 작성하면 기본적인 Skill을 만들 수 있습니다.
+                </aside>
+            </section>
+
+            <!-- Slide 6: Skill 설계 원칙 -->
+            <section>
+                <h2>Skill 설계 원칙</h2>
+                <div class="principle-box">
+                    <h4>1. 하나의 Skill = 하나의 명확한 목적</h4>
+                    <p>Skill은 한 가지 작업만 수행해야 합니다. "API 엔드포인트 생성", "데이터 요약 보고서 작성" 등 목적이 명확해야 합니다.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>2. 입력 &rarr; 처리 &rarr; 출력 구조</h4>
+                    <p>사용자 입력이 무엇이고, 어떤 처리를 거쳐, 어떤 결과물이 나오는지 명확히 정의합니다.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>3. 레퍼런스 파일로 품질 보장</h4>
+                    <p>컨벤션, 템플릿, 예시 파일을 레퍼런스로 제공하면 AI가 일관된 품질의 코드를 생성합니다.</p>
+                </div>
+                <div style="margin-top: 0.8em;">
+                    <p style="font-size: 0.8em; color: var(--ev-text-muted); text-align: center;">
+                        좋은 Skill = <span style="color: var(--ev-accent-light);">명확한 목적</span> +
+                        <span style="color: var(--ev-accent-light);">구조화된 절차</span> +
+                        <span style="color: var(--ev-accent-light);">레퍼런스 기반 품질</span>
+                    </p>
+                </div>
+                <aside class="notes">
+                    Skill을 잘 설계하기 위한 세 가지 핵심 원칙입니다.
+                    첫째, 하나의 Skill은 하나의 명확한 목적만 가져야 합니다. Unix 철학의 "한 가지를 잘 하라"와 같습니다.
+                    둘째, 입력-처리-출력 구조를 명확히 정의해야 합니다. 함수를 설계하듯이 인터페이스가 명확해야 합니다.
+                    셋째, 레퍼런스 파일을 적극 활용해야 합니다. 실제 컨벤션 문서나 예시 코드를 제공하는 것이 훨씬 정확한 결과를 냅니다.
+                </aside>
+            </section>
+
+            <!-- Slide 7: 레퍼런스 파일 (역할 + 활용 유형 통합) -->
+            <section>
+                <h2>레퍼런스 파일</h2>
+                <div class="columns" style="font-size: 0.7em;">
+                    <div>
+                        <p style="margin-top: 0;">레퍼런스 유형</p>
+                        <div class="skill-card" style="padding: 0.5em 0.8em; margin: 0.3em 0;">
+                            <h4 style="font-size: 0.95em; margin-bottom: 0.1em;">conventions (컨벤션)</h4>
+                            <p style="font-size: 0.85em;">코딩 스타일, 네이밍 규칙, 에러 처리 방식</p>
+                        </div>
+                        <div class="skill-card" style="padding: 0.5em 0.8em; margin: 0.3em 0;">
+                            <h4 style="font-size: 0.95em; margin-bottom: 0.1em;">templates (템플릿)</h4>
+                            <p style="font-size: 0.85em;">코드 생성의 기반이 되는 골격 코드</p>
+                        </div>
+                        <div class="skill-card" style="padding: 0.5em 0.8em; margin: 0.3em 0;">
+                            <h4 style="font-size: 0.95em; margin-bottom: 0.1em;">examples (예시)</h4>
+                            <p style="font-size: 0.85em;">완성된 코드 예시로 AI가 패턴 학습</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="emphasis-box" style="margin-top: 0;">
+                            <p style="font-size: 0.95em; margin: 0 0 0.3em 0;"><strong>왜 SKILL.md와 분리하는가?</strong></p>
+                            <ul style="font-size: 0.9em; margin: 0;">
+                                <li><strong style="color: var(--ev-accent);">Context Window 절약</strong><br>
+                                    <span style="font-size: 0.9em;">SKILL.md는 호출 시 즉시 로드, reference는 <strong>필요할 때만</strong> 읽음</span></li>
+                                <li><strong>SKILL.md 권장: ~500줄 이하</strong><br>
+                                    <span style="font-size: 0.9em;">너무 크면 context 낭비 &amp; 성능 저하</span></li>
+                                <li>절차는 유지, 컨벤션/템플릿만 업데이트 <span style="color: var(--ev-text-muted);">(관심사 분리)</span></li>
+                                <li>여러 Skill이 <strong>같은 reference를 공유</strong> 가능</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    앞서 설계 원칙 세 번째에서 언급한 레퍼런스 파일을 좀 더 깊이 살펴보겠습니다.
+                    레퍼런스 파일을 왜 분리하느냐? 가장 중요한 이유는 Context Window 때문입니다.
+                    Claude Code는 스킬을 3단계로 로드합니다.
+                    1단계: 시작할 때 모든 스킬의 이름과 설명만 로드합니다.
+                    2단계: 스킬이 호출되면 SKILL.md 본문을 로드합니다.
+                    3단계: SKILL.md에서 참조하는 reference 파일은 실제로 필요할 때만 읽습니다.
+                    즉, reference 파일은 context에 올라가지 않다가 필요한 순간에만 읽히므로, context window를 절약합니다.
+                    SKILL.md 권장 크기는 약 500줄 이하입니다. 여기에 모든 컨벤션과 예시를 넣으면 토큰을 낭비합니다.
+                    추가로, 관심사 분리와 reference 공유도 장점입니다.
+                </aside>
+            </section>
+
+            <!-- Slide 8: 실제 예시: genie-skill -->
+            <section>
+                <h2>실제 예시: genie-space 스킬</h2>
+                <p style="color: var(--ev-text-muted); font-size: 0.85em;">Section 04에서 만든 Genie MCP를 활용하는 스킬</p>
+                <pre><code class="language-markdown">
+# genie-space 스킬
+
+Genie MCP 서버를 활용하여 Genie Space를 생성합니다.
+
+## 사용법
+/genie-space [Space제목] [테이블목록]
+
+## 처리 절차
+1. references/space-conventions.md를 읽어 Space 설정 컨벤션 확인
+2. 테이블목록의 스키마를 분석하여 적절한 Space 구성 결정
+3. create_genie_space MCP tool을 호출하여 Space 생성
+4. ask_genie MCP tool로 테스트 질의 실행
+
+## 출력
+- 생성된 Genie Space 정보 및 테스트 결과
+                </code></pre>
+                <div class="emphasis-box" style="margin-top: 0.8em;">
+                    <p style="font-size: 0.85em; margin: 0; text-align: center;">
+                        MCP Tool이 <strong>저수준 API 호출</strong>이라면, Skill은 이를 조합한 <strong style="color: var(--ev-accent);">고수준 워크플로우</strong>
+                    </p>
+                </div>
+                <aside class="notes">
+                    앞서 Section 04에서 만든 Genie MCP 서버를 기억하시나요?
+                    이 genie-space 스킬은 그 MCP 서버의 도구들을 조합하여 하나의 워크플로우로 만든 것입니다.
+                    처리 절차를 보면, 레퍼런스를 읽고, 테이블 스키마를 분석하고, create_genie_space MCP tool을 호출하고, ask_genie로 테스트까지 합니다.
+                    핵심 포인트는 MCP Tool이 저수준 API 호출이라면, Skill은 이를 조합한 고수준 워크플로우라는 것입니다.
+                    개별 MCP 도구를 직접 호출하는 것보다 Skill로 감싸면 누구나 일관된 절차로 Space를 만들 수 있습니다.
+                </aside>
+            </section>
+
+            <!-- Slide 10: 실습 Step 1 - genie-space 워크플로우 작성 -->
+            <section>
+                <h2>실습 Step 1: genie-space 워크플로우 작성</h2>
+                <div class="exercise-box">
+                    <ol style="font-size: 0.8em;">
+                        <li><code>05-skills/exercise_genie_skill/SKILL.md</code> 템플릿을 확인합니다 (TODO 항목 확인)</li>
+                        <li>내가 생각하는 genie space 생성을 위한 workflow 를 고민합니다.</li>
+                        <li>
+                            claude code에게 다음과 같이 요청하세요:
+                            <pre style="background: var(--ev-code-bg); border: 1px solid #444; border-radius: 6px; padding: 0.6em 0.8em; margin: 0.5em 0; font-size: 0.85em; white-space: pre-wrap; cursor: text; user-select: all;"><code>@05-skills/exercise_genie_skill/ 스킬을 완성해줘
+
+1. 분석 목적과 스키마가 주어진다
+2. 적절한 instruction을 작성한다
+3. 필요한 경우 joins, sql_expressions 등을 작성한다
+4. create_genie_space MCP를 이용해 genie space를 생성한다</code></pre>
+                        </li>
+                        <li>
+                            완성된 스킬을 <code>.claude/skills/</code>에 복사하고 재시작합니다:
+                            <pre style="margin: 0.4em 0; font-size: 0.85em;"><code class="language-bash">!cp -r 05-skills/exercise_genie_skill .claude/skills/</code></pre>
+                        </li>
+                        <li>
+                            Claude Code를 재시작 후 스킬을 실행합니다:
+                            <pre style="background: var(--ev-code-bg); border: 1px solid #444; border-radius: 6px; padding: 0.6em 0.8em; margin: 0.5em 0; font-size: 0.85em; white-space: pre-wrap; cursor: text; user-select: all;"><code>/exercise_genie_skill 패션 추천 매출 분석 shared.fashion_recommendations</code></pre>
+                        </li>
+                    </ol>
+                </div>
+                <aside class="notes">
+                    이제 실습 시간입니다. 하나의 genie-space 스킬을 2단계로 발전시키는 실습을 진행합니다.
+                    Step 1에서는 exercise_genie_skill/SKILL.md의 TODO를 확인하고, Claude Code에게 기본 워크플로우를 작성하도록 요청합니다.
+                    완성된 스킬은 cp -r로 .claude/skills/에 복사하고, Claude Code를 재시작한 뒤 /exercise_genie_skill로 실행합니다.
+                </aside>
+            </section>
+
+            <!-- Slide 14: 실습 Step 2 - 레퍼런스 문서 추가 -->
+            <section>
+                <h2>실습 Step 2: 레퍼런스 문서 추가</h2>
+                <div class="exercise-box">
+                    <ol style="font-size: 0.7em;">
+                        <li>
+                            Databricks Genie best practices 문서를 확인합니다:
+                            <a href="https://docs.databricks.com/aws/en/genie/best-practices" target="_blank"
+                               style="color: var(--ev-accent-light);">
+                                docs.databricks.com/aws/en/genie/best-practices
+                            </a>
+                        </li>
+                        <li>
+                            Claude Code에게 reference 문서 작성과 SKILL.md 업데이트를 함께 요청합니다:
+                            <pre style="background: var(--ev-code-bg); border: 1px solid #444; border-radius: 6px; padding: 0.5em 0.7em; margin: 0.4em 0; font-size: 0.85em; white-space: pre-wrap; cursor: text; user-select: all;"><code>@05-skills/exercise_genie_skill
+https://docs.databricks.com/aws/en/genie/best-practices
+를 참조해서 references/genie-best-practices.md 문서를 만들고 이를 반영하여 SKILL.md를 업데이트해줘</code></pre>
+                        </li>
+                        <li>
+                            업데이트된 스킬을 다시 배치합니다:
+                            <pre style="margin: 0.3em 0; font-size: 0.85em;"><code class="language-bash">!cp -r 05-skills/exercise_genie_skill .claude/skills/</code></pre>
+                        </li>
+                        <li>
+                            Claude Code를 재시작하고 <code>/exercise_genie_skill</code>를 실행하여 개선된 결과를 확인합니다
+                            <pre style="background: var(--ev-code-bg); border: 1px solid #444; border-radius: 6px; padding: 0.5em 0.7em; margin: 0.4em 0; font-size: 0.85em; white-space: pre-wrap; cursor: text; user-select: all;"><code>/exercise_genie_skill 패션 추천 매출 분석 shared.fashion_recommendations</code></pre>
+                        </li>
+                    </ol>
+                </div>
+                <aside class="notes">
+                    Step 2에서는 Databricks 공식 best practices 문서 URL을 Claude Code에게 직접 전달합니다.
+                    Claude Code가 해당 문서를 참조하여 references/genie-best-practices.md를 생성하고,
+                    그 내용을 바탕으로 SKILL.md의 처리 절차를 업데이트합니다.
+                    테이블 5개 이하 제한, 명확한 지시사항, 테스트 질의 규칙 등이 자동으로 반영됩니다.
+                    업데이트 후 다시 cp -r로 배치하고 재시작하여 /exercise_genie_skill를 실행합니다.
+                    핵심은 Step 1과 Step 2의 결과를 비교하여 레퍼런스가 품질에 미치는 영향을 직접 체감하는 것입니다.
+                </aside>
+            </section>
+
+            <!-- Slide 16: 정리 & Q&A -->
+            <section>
+                <h2>정리 &amp; Q&amp;A</h2>
+                <div class="emphasis-box">
+                    <ul style="font-size: 0.85em;">
+                        <li>
+                            <strong>Skills</strong> &mdash; <code>SKILL.md</code>로 정의하는 커스텀 슬래시 커맨드. 작업 절차를 코드화
+                        </li>
+                        <li>
+                            <strong>Skill 설계 원칙</strong> &mdash; 하나의 목적, 입력-처리-출력 구조, 레퍼런스 기반 품질
+                        </li>
+                        <li>
+                            <strong>레퍼런스 파일</strong> &mdash; conventions, templates, examples로 일관성 보장
+                        </li>
+                    </ul>
+                </div>
+                <p style="margin-top: 1.5em; text-align: center; font-size: 1.2em; color: var(--ev-accent);">
+                    질문이 있으신가요?
+                </p>
+                <div class="nav-btn-group">
+                    <a href="../../index.html" class="nav-btn nav-btn-secondary">&larr; 홈으로 돌아가기</a>
+                    <a href="../06-agents/index.html" class="nav-btn nav-btn-primary">다음 섹션 이동 &rarr;</a>
+                </div>
+                <aside class="notes">
+                    정리하겠습니다.
+                    Skills는 작업 절차를 SKILL.md에 정의하여 슬래시 명령어로 호출합니다.
+                    좋은 Skill은 명확한 목적, 구조화된 절차, 레퍼런스 기반 품질 세 가지를 갖춥니다.
+                    레퍼런스 파일로 일관성을 보장합니다.
+                    질문을 받겠습니다.
+                    예상 질문들:
+                    - Q: Skills와 CLAUDE.md의 차이는? A: CLAUDE.md는 프로젝트 전체의 컨텍스트를 설정하고, Skills는 특정 작업의 절차를 정의합니다.
+                    - Q: Skills를 다른 프로젝트에서 재사용할 수 있나요? A: 네, .claude 디렉토리를 복사하거나 Git submodule로 관리할 수 있습니다.
+                    다음 섹션은 Agents입니다.
+                </aside>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            plugins: [ RevealNotes, RevealHighlight ]
+        });
+    </script>
+    <script src="../../shared/scripts/sidebar.js"></script>
+    <script src="../../shared/scripts/copy-code.js"></script>
+</body>
+</html>
